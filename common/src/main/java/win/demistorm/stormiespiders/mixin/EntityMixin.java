@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import win.demistorm.stormiespiders.common.CommonEventHandlers;
+import win.demistorm.stormiespiders.common.entity.mob.IClimberEntity;
 import win.demistorm.stormiespiders.common.entity.mob.IEntityMovementHook;
 import win.demistorm.stormiespiders.common.entity.mob.IEntityReadWriteHook;
 import net.minecraft.core.BlockPos;
@@ -104,5 +105,12 @@ public abstract class EntityMixin implements IEntityMovementHook, IEntityReadWri
 
 	@Override
 	public void onWrite(ValueOutput output) { }
+
+	@Inject(method = "push(DDD)V", at = @At("TAIL"))
+	private void onPush(double xa, double ya, double za, CallbackInfo ci) {
+		if ((Object) this instanceof IClimberEntity climber && Double.isFinite(xa) && Double.isFinite(ya) && Double.isFinite(za) && (ya > 0.05 || xa * xa + za * za > 0.04)) {
+			climber.onKnockback();
+		}
+	}
 
 }

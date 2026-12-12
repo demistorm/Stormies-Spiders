@@ -8,6 +8,7 @@ import win.demistorm.stormiespiders.common.entity.mob.ILivingEntityTravelHook;
 import win.demistorm.stormiespiders.config.RotationOverrideConfig;
 import net.minecraft.commands.arguments.EntityAnchorArgument.Anchor;
 import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
@@ -75,5 +76,12 @@ public abstract class LivingEntityMixin implements ILivingEntityLookAtHook, ILiv
 	@Override
 	public boolean onJump() {
 		return false;
+	}
+
+	@Inject(method = "knockback(DDDLnet/minecraft/world/damagesource/DamageSource;FZ)V", at = @At("TAIL"))
+	private void onKnockback(double power, double xd, double zd, DamageSource source, float damage, boolean comesFromEffect, CallbackInfo ci) {
+		if (power > 0.0 && (Object) this instanceof IClimberEntity climber) {
+			climber.onKnockback();
+		}
 	}
 }
