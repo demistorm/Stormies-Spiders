@@ -93,7 +93,7 @@ public class ClimberMoveController<T extends Mob & IClimberEntity> extends MoveC
 				switch(this.side) {
 				case DOWN:
 					if(aabb.minY >= this.block.getY() + shape.max(Direction.Axis.Y) - 0.01D) {
-						ox -= 0.1D;
+						oy -= 0.1D;
 					}
 					break;
 				case UP:

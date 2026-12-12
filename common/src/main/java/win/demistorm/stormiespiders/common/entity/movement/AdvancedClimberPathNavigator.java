@@ -66,7 +66,7 @@ public class AdvancedClimberPathNavigator<T extends Mob & IClimberEntity> extend
         }
 
         if (!this.isDone()) {
-            if (this.canUpdatePath() && this.tick % 2 == 0) {
+            if (this.canUpdatePath()) {
                 this.followThePath();
             } else if (this.path != null && !this.path.isDone()) {
                 Vec3 pos = this.getTempMobPos();
@@ -152,7 +152,7 @@ public class AdvancedClimberPathNavigator<T extends Mob & IClimberEntity> extend
         Orientation orientation = this.climber.getOrientation();
         Vec3 upVector = orientation.getGlobal(this.mob.yRot, -90);
 
-        this.verticalFacing = Direction.getNearest(Mth.floor(upVector.x), Mth.floor(upVector.y), Mth.floor(upVector.z), Direction.UP);
+        this.verticalFacing = Direction.getApproximateNearest(upVector.x, upVector.y, upVector.z);
 
         //Look up to 4 nodes ahead so it doesn't backtrack on positions with multiple path sides when changing/updating path
         int nodeIndexBeforeLoop = this.path.getNextNodeIndex();
@@ -187,13 +187,14 @@ public class AdvancedClimberPathNavigator<T extends Mob & IClimberEntity> extend
         }
 
         // Fallback: if side matching blocked all advancement but current waypoint is in reach, advance anyway
-        if (!advanced && this.path.getNextNodeIndex() == nodeIndexBeforeLoop && nodeIndexBeforeLoop < this.path.getNodeCount() - 1) {
+        if (!advanced && this.path.getNextNodeIndex() == nodeIndexBeforeLoop && nodeIndexBeforeLoop < this.path.getNodeCount()) {
             Node currentNode = this.path.getNode(nodeIndexBeforeLoop);
             double cdx = Math.abs(currentNode.x + (int) (this.mob.getBbWidth() + 1.0f) * 0.5f - this.mob.getX());
             double cdy = Math.abs(currentNode.y - this.mob.getY());
             double cdz = Math.abs(currentNode.z + (int) (this.mob.getBbWidth() + 1.0f) * 0.5f - this.mob.getZ());
+            float fallbackMaxY = nodeIndexBeforeLoop == this.path.getNodeCount() - 1 ? Math.min(maxDistanceToWaypointY, 0.55F) : maxDistanceToWaypointY;
 
-            if (cdx < this.maxDistanceToWaypoint && cdy < maxDistanceToWaypointY && cdz < this.maxDistanceToWaypoint) {
+            if (cdx < this.maxDistanceToWaypoint && cdy < fallbackMaxY && cdz < this.maxDistanceToWaypoint) {
                 this.path.setNextNodeIndex(nodeIndexBeforeLoop + 1);
             }
         }
