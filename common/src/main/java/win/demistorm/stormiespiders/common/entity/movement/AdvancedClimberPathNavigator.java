@@ -187,14 +187,13 @@ public class AdvancedClimberPathNavigator<T extends Mob & IClimberEntity> extend
         }
 
         // Fallback: if side matching blocked all advancement but current waypoint is in reach, advance anyway
-        if (!advanced && this.path.getNextNodeIndex() == nodeIndexBeforeLoop && nodeIndexBeforeLoop < this.path.getNodeCount()) {
+        if (!advanced && this.path.getNextNodeIndex() == nodeIndexBeforeLoop && nodeIndexBeforeLoop < this.path.getNodeCount() - 1) {
             Node currentNode = this.path.getNode(nodeIndexBeforeLoop);
             double cdx = Math.abs(currentNode.x + (int) (this.mob.getBbWidth() + 1.0f) * 0.5f - this.mob.getX());
             double cdy = Math.abs(currentNode.y - this.mob.getY());
             double cdz = Math.abs(currentNode.z + (int) (this.mob.getBbWidth() + 1.0f) * 0.5f - this.mob.getZ());
-            float fallbackMaxY = nodeIndexBeforeLoop == this.path.getNodeCount() - 1 ? Math.min(maxDistanceToWaypointY, 0.55F) : maxDistanceToWaypointY;
 
-            if (cdx < this.maxDistanceToWaypoint && cdy < fallbackMaxY && cdz < this.maxDistanceToWaypoint) {
+            if (cdx < this.maxDistanceToWaypoint && cdy < maxDistanceToWaypointY && cdz < this.maxDistanceToWaypoint) {
                 this.path.setNextNodeIndex(nodeIndexBeforeLoop + 1);
             }
         }
@@ -428,7 +427,7 @@ public class AdvancedClimberPathNavigator<T extends Mob & IClimberEntity> extend
         int by = swizzle(x, y, z, ay);
 
         if (!this.isPositionClear(
-                unswizzle(bx, y, bz, ax, ay, az, Direction.Axis.X), unswizzle(bx, y, bz, ax, ay, az, Direction.Axis.Y), unswizzle(bx, y, bz, ax, ay, az, Direction.Axis.Z),
+                unswizzle(bx, by, bz, ax, ay, az, Direction.Axis.X), unswizzle(bx, by, bz, ax, ay, az, Direction.Axis.Y), unswizzle(bx, by, bz, ax, ay, az, Direction.Axis.Z),
                 sizeX, sizeY, sizeZ, start, dx, dz, minDotProduct, ax, ay, az)) {
             return false;
         } else {

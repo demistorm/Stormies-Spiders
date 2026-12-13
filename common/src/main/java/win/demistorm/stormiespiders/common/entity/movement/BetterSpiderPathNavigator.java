@@ -44,13 +44,6 @@ public class BetterSpiderPathNavigator<T extends Mob & IClimberEntity> extends A
 	}
 
 	@Override
-	public void stop() {
-		super.stop();
-		this.targetPosition = null;
-		this.wasFollowingPath = false;
-	}
-
-	@Override
 	public void tick() {
 		if(!this.isDone()) {
 			this.wasFollowingPath = true;
@@ -59,15 +52,8 @@ public class BetterSpiderPathNavigator<T extends Mob & IClimberEntity> extends A
 			this.wasFollowingPath = false;
 			if(!this.targetPosition.closerThan(this.mob.blockPosition(), Math.max((double) this.mob.getBbWidth(), 1.0D)) && (!(this.mob.getY() > (double) this.targetPosition.getY()) || !(commonInit.blockPos(this.targetPosition.getX(), this.mob.getY(), this.targetPosition.getZ())).closerThan(this.mob.blockPosition(), Math.max((double) this.mob.getBbWidth(), 1.0D)))) {
 				Path path = this.createPath(this.targetPosition, 0);
-				if(path != null && path.getNodeCount() > 1 && this.moveTo(path, this.speedModifier)) {
-					super.tick();
-					if(!this.isDone()) {
-						this.wasFollowingPath = true;
-					} else {
-						this.targetPosition = null;
-					}
-				} else {
-					this.targetPosition = null;
+				if(path != null) {
+					this.moveTo(path, this.speedModifier);
 				}
 			} else {
 				this.targetPosition = null;
