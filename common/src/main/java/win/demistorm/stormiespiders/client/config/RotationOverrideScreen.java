@@ -1,5 +1,6 @@
 package win.demistorm.stormiespiders.client.config;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -145,7 +146,7 @@ public class RotationOverrideScreen extends Screen {
 
 	@Override
 	public boolean keyPressed(KeyEvent event) {
-		if (entityIdInput.isFocused() && (event.key() == 257 || event.key() == 335)) {
+		if (entityIdInput.isFocused() && (event.key() == InputConstants.KEY_RETURN || event.key() == InputConstants.KEY_NUMPADENTER)) {
 			addEntityId();
 			return true;
 		}
