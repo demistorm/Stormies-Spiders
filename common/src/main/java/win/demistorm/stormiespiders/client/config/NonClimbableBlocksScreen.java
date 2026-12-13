@@ -1,5 +1,6 @@
 package win.demistorm.stormiespiders.client.config;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -150,7 +151,7 @@ public class NonClimbableBlocksScreen extends Screen {
 	@Override
 	public boolean keyPressed(KeyEvent event) {
 		// Handle Enter key in text field
-		if (blockIdInput.isFocused() && (event.key() == 257 || event.key() == 335)) {
+		if (blockIdInput.isFocused() && (event.key() == InputConstants.KEY_RETURN || event.key() == InputConstants.KEY_NUMPADENTER)) {
 			addBlockId();
 			return true;
 		}
