@@ -2,13 +2,13 @@ package win.demistorm.stormiespiders.common.entity.movement;
 
 import win.demistorm.stormiespiders.common.entity.mob.IClimberEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.ai.control.LookControl;
+import net.minecraft.world.entity.ai.control.StandardLookControl;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
 
-public class ClimberLookController<T extends Mob & IClimberEntity> extends LookControl {
+public class ClimberLookController<T extends Mob & IClimberEntity> extends StandardLookControl {
 	protected final IClimberEntity climber;
 
 	public ClimberLookController(T entity) {

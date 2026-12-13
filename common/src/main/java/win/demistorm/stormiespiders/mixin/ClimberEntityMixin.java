@@ -770,9 +770,9 @@ public abstract class ClimberEntityMixin extends PathfinderMob implements IClimb
 					if (Math.max(dx, Math.max(dy, dz)) < 0.5f) {
 						isAttached = true;
 
-						this.lastAttachmentOffsetX = Mth.clamp(attachmentPos.x - p.x, -this.getBbWidth() / 2, this.getBbWidth() / 2);
-						this.lastAttachmentOffsetY = Mth.clamp(attachmentPos.y - p.y, 0, this.getBbHeight());
-						this.lastAttachmentOffsetZ = Mth.clamp(attachmentPos.z - p.z, -this.getBbWidth() / 2, this.getBbWidth() / 2);
+						this.lastAttachmentOffsetX = Math.clamp(attachmentPos.x - p.x, -this.getBbWidth() / 2, this.getBbWidth() / 2);
+						this.lastAttachmentOffsetY = Math.clamp(attachmentPos.y - p.y, 0, this.getBbHeight());
+						this.lastAttachmentOffsetZ = Math.clamp(attachmentPos.z - p.z, -this.getBbWidth() / 2, this.getBbWidth() / 2);
 						this.lastAttachmentOrientationNormal = attachmentPoint.getRight();
 					}
 				}
@@ -856,9 +856,9 @@ public abstract class ClimberEntityMixin extends PathfinderMob implements IClimb
 
 			if (Math.max(dx, Math.max(dy, dz)) < 0.5f) {
 				// Set fallback attachment data
-				this.targetAttachmentOffsetX = Mth.clamp(attachmentPos.x - p.x, -this.getBbWidth() / 2, this.getBbWidth() / 2);
-				this.targetAttachmentOffsetY = Mth.clamp(attachmentPos.y - p.y, 0, this.getBbHeight());
-				this.targetAttachmentOffsetZ = Mth.clamp(attachmentPos.z - p.z, -this.getBbWidth() / 2, this.getBbWidth() / 2);
+				this.targetAttachmentOffsetX = Math.clamp(attachmentPos.x - p.x, -this.getBbWidth() / 2, this.getBbWidth() / 2);
+				this.targetAttachmentOffsetY = Math.clamp(attachmentPos.y - p.y, 0, this.getBbHeight());
+				this.targetAttachmentOffsetZ = Math.clamp(attachmentPos.z - p.z, -this.getBbWidth() / 2, this.getBbWidth() / 2);
 				this.targetAttachmentNormal = attachmentPoint.getRight();
 			}
 		}

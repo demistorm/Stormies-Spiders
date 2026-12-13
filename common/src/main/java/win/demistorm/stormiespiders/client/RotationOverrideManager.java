@@ -131,9 +131,9 @@ public class RotationOverrideManager {
 
 			if (Math.max(dx, Math.max(dy, dz)) < 0.5f) {
 				float halfWidth = entity.getBbWidth() / 2;
-				state.targetOffsetX = Mth.clamp(attachmentPos.x - p.x, -halfWidth, halfWidth);
-				state.targetOffsetY = Mth.clamp(attachmentPos.y - p.y, 0, entity.getBbHeight());
-				state.targetOffsetZ = Mth.clamp(attachmentPos.z - p.z, -halfWidth, halfWidth);
+				state.targetOffsetX = Math.clamp(attachmentPos.x - p.x, -halfWidth, halfWidth);
+				state.targetOffsetY = Math.clamp(attachmentPos.y - p.y, 0, entity.getBbHeight());
+				state.targetOffsetZ = Math.clamp(attachmentPos.z - p.z, -halfWidth, halfWidth);
 				state.targetNormal = attachmentPoint.getRight();
 			} else {
 				resetToDefault(state);

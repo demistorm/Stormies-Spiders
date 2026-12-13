@@ -127,11 +127,11 @@ public class RotationOverrideScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-		super.extractRenderState(context, mouseX, mouseY, delta);
+	public void extractRenderState(GuiGraphicsExtractor context) {
+		super.extractRenderState(context);
 
 		if (entityList != null) {
-			entityList.extractRenderState(context, mouseX, mouseY, delta);
+			entityList.extractRenderState(context);
 		}
 
 		context.centeredText(font, title, width / 2, 20, 0xFFFFFFFF);
@@ -201,7 +201,7 @@ public class RotationOverrideScreen extends Screen {
 			}
 
 			@Override
-			public void extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, boolean isHovering, float delta) {
+			public void extractContent(GuiGraphicsExtractor context, boolean isHovering) {
 				int x = this.getX();
 				int y = this.getY();
 				int entryWidth = this.getWidth();
@@ -210,12 +210,12 @@ public class RotationOverrideScreen extends Screen {
 				int removeX = x + entryWidth - 18;
 				int removeY = y + (entryHeight - 13) / 2;
 				removeButton.setPosition(removeX, removeY);
-				removeButton.extractRenderState(context, mouseX, mouseY, delta);
+				removeButton.extractRenderState(context);
 
 			int toggleX = removeX - 95 - 5;
 			int toggleY = y + (entryHeight - WIDGET_HEIGHT) / 2;
 			toggleButton.setPosition(toggleX, toggleY);
-			toggleButton.extractRenderState(context, mouseX, mouseY, delta);
+			toggleButton.extractRenderState(context);
 
 			int fixedRightWidth = 95 + 13 + 20;
 				int maxLabelWidth = entryWidth - fixedRightWidth;

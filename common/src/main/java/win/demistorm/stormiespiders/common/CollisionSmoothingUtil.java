@@ -46,20 +46,20 @@ public class CollisionSmoothingUtil {
 			float ellipsoidDst = k1 * (k1 - 1.0f) * k2;*/
 
 			// Smooth intersection (https://iquilezles.org/www/articles/distfunctions/distfunctions.htm)
-			float h = Mth.clamp(0.5f - 0.5f * (ellipsoidDst + planeDst) * invSmoothingRange, 0.0f, 1.0f);
+			float h = Math.clamp(0.5f - 0.5f * (ellipsoidDst + planeDst) * invSmoothingRange, 0.0f, 1.0f);
 			ellipsoidDst = ellipsoidDst + (-planeDst - ellipsoidDst) * h + smoothingRange * h * (1.0f - h);
 
 			if(i == 0) {
 				sdfDst = ellipsoidDst;
 			} else {
 				// Smooth min (https://www.iquilezles.org/www/articles/smin/smin.htm)
-				h = Mth.clamp(0.5f + 0.5f * (ellipsoidDst - sdfDst) * invSmoothingRange, 0.0f, 1.0f);
+				h = Math.clamp(0.5f + 0.5f * (ellipsoidDst - sdfDst) * invSmoothingRange, 0.0f, 1.0f);
 				sdfDst = ellipsoidDst + (sdfDst - ellipsoidDst) * h - smoothingRange * h * (1.0f - h);
 			}
 		}
 
 		// Smooth intersection (https://iquilezles.org/www/articles/distfunctions/distfunctions.htm)
-		float h = Mth.clamp(0.5f - 0.5f * (sdfDst + planeDst) * invSmoothingRange, 0.0f, 1.0f);
+		float h = Math.clamp(0.5f - 0.5f * (sdfDst + planeDst) * invSmoothingRange, 0.0f, 1.0f);
 		sdfDst = sdfDst + (-planeDst - sdfDst) * h + smoothingRange * h * (1.0f - h);
 
 		return sdfDst;

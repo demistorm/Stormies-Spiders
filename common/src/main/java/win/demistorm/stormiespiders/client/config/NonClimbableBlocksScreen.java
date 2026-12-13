@@ -129,12 +129,12 @@ public class NonClimbableBlocksScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor context) {
 		// Render all widgets (buttons, text input)
-		super.extractRenderState(context, mouseX, mouseY, delta);
+		super.extractRenderState(context);
 
         if (blockList != null) {
-			blockList.extractRenderState(context, mouseX, mouseY, delta);
+			blockList.extractRenderState(context);
 		}
 
 		context.centeredText(font, title, width / 2, 20, 0xFFFFFFFF);
@@ -208,7 +208,7 @@ public class NonClimbableBlocksScreen extends Screen {
 			}
 
 			@Override
-			public void extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, boolean isHoverings, float delta) {
+			public void extractContent(GuiGraphicsExtractor context, boolean isHovering) {
 				// Get entry position (not content position - match VR Throwing Extensions pattern)
 				int x = this.getX();
 				int y = this.getY();
@@ -219,7 +219,7 @@ public class NonClimbableBlocksScreen extends Screen {
 
 				// Position and render left remove button
 				leftRemoveButton.setPosition(x + columnWidth - 20, y + 6);
-				leftRemoveButton.extractRenderState(context, mouseX, mouseY, delta);
+				leftRemoveButton.extractRenderState(context);
 
 				// Left column
 				context.text(font, Component.literal(leftBlock).withStyle(style -> style.withUnderlined(true)), x + 5, y + 9, 0xFFFFFFFF);
@@ -227,7 +227,7 @@ public class NonClimbableBlocksScreen extends Screen {
 				// Right column
 				if (rightBlock != null) {
 					rightRemoveButton.setPosition(x + width - 20, y + 6);
-					rightRemoveButton.extractRenderState(context, mouseX, mouseY, delta);
+					rightRemoveButton.extractRenderState(context);
 					context.text(font, Component.literal(rightBlock).withStyle(style -> style.withUnderlined(true)), x + columnWidth + 5, y + 9, 0xFFFFFFFF);
 				}
 			}

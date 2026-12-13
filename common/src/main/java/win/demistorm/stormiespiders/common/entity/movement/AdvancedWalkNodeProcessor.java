@@ -145,7 +145,7 @@ public class AdvancedWalkNodeProcessor extends WalkNodeEvaluator {
 		if(!this.mob.canStandOnFluid(state.getFluidState())) {
 			if(this.canFloat() && this.mob.isInWater()) {
 				while(true) {
-					if(state.getBlock() != Blocks.WATER && state.getFluidState() != Fluids.WATER.getSource(false)) {
+					if(state.getBlock() != Blocks.WATER && state.getFluidState() != Fluids.WATER.getSource()) {
 						--by;
 						break;
 					}
@@ -684,7 +684,7 @@ public class AdvancedWalkNodeProcessor extends WalkNodeEvaluator {
 				result[0] = directPathPoint;
 				return result;
 			} else {
-				if (directPathPoint == null && stepHeight > 0 && nodeType != PathType.FENCE && nodeType != PathType.UNPASSABLE_RAIL && nodeType != PathType.TRAPDOOR && direction.getY() == 0 && Math.abs(direction.getX()) + Math.abs(direction.getY()) + Math.abs(direction.getZ()) == 1) {
+				if (directPathPoint == null && stepHeight > 0 && nodeType != PathType.FENCE && nodeType != PathType.UNPASSABLE_RAIL && nodeType != PathType.DROP_DOWN && direction.getY() == 0 && Math.abs(direction.getX()) + Math.abs(direction.getY()) + Math.abs(direction.getZ()) == 1) {
 					DirectionalPathPoint[] pointsAbove = this.getSafePoints(x, y + 1, z, stepHeight - 1, height, direction, false);
 					directPathPoint = pointsAbove.length > 0 ? pointsAbove[0] : null;
 
@@ -972,8 +972,8 @@ public class AdvancedWalkNodeProcessor extends WalkNodeEvaluator {
 						nodeType = PathType.DAMAGING;
 					}
 
-					if(offsetNodeType == PathType.STICKY_HONEY) {
-						nodeType = PathType.STICKY_HONEY;
+					if(offsetNodeType == PathType.STICKY) {
+						nodeType = PathType.STICKY;
 					}
 
 					if(nodeType == PathType.WALKABLE) {
@@ -996,8 +996,8 @@ public class AdvancedWalkNodeProcessor extends WalkNodeEvaluator {
 	}
 
 	protected static boolean isColliderNodeType(PathType type) {
-		return type == PathType.BLOCKED || type == PathType.TRAPDOOR || type == PathType.FENCE ||
+		return type == PathType.BLOCKED || type == PathType.DROP_DOWN || type == PathType.FENCE ||
 				type == PathType.DOOR_WOOD_CLOSED || type == PathType.DOOR_IRON_CLOSED || type == PathType.LEAVES ||
-				type == PathType.STICKY_HONEY || type == PathType.COCOA;
+				type == PathType.STICKY || type == PathType.AVOID_IN_AIR;
 	}
 }

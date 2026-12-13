@@ -108,8 +108,8 @@ public final class ConfigScreen {
         }
 
         @Override
-        public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-            super.extractRenderState(context, mouseX, mouseY, delta);
+        public void extractRenderState(GuiGraphicsExtractor context) {
+            super.extractRenderState(context);
             // Draw title at top
             context.centeredText(font, title, width / 2, 20, 0xFFFFFFFF);
         }
