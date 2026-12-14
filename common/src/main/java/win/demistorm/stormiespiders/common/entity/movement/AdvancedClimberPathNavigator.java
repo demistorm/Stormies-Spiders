@@ -67,7 +67,7 @@ public class AdvancedClimberPathNavigator<T extends Mob & IClimberEntity> extend
         }
 
         if (!this.isDone()) {
-            if (this.canUpdatePath() && this.tick % 2 == 0) {
+            if (this.canUpdatePath()) {
                 this.followThePath();
             } else if (this.path != null && !this.path.isDone()) {
                 Vec3 pos = this.getTempMobPos();
@@ -155,7 +155,7 @@ public class AdvancedClimberPathNavigator<T extends Mob & IClimberEntity> extend
         Orientation orientation = this.climber.getOrientation();
         Vec3 upVector = orientation.getGlobal(this.mob.yRot, -90);
 
-        this.verticalFacing = Direction.getNearest(Mth.floor(upVector.x), Mth.floor(upVector.y), Mth.floor(upVector.z));
+        this.verticalFacing = Direction.getNearest(upVector.x, upVector.y, upVector.z);
 
         //Look up to 4 nodes ahead so it doesn't backtrack on positions with multiple path sides when changing/updating path
         int nodeIndexBeforeLoop = this.path.getNextNodeIndex();
@@ -430,7 +430,7 @@ public class AdvancedClimberPathNavigator<T extends Mob & IClimberEntity> extend
         int by = swizzle(x, y, z, ay);
 
         if (!this.isPositionClear(
-                unswizzle(bx, y, bz, ax, ay, az, Direction.Axis.X), unswizzle(bx, y, bz, ax, ay, az, Direction.Axis.Y), unswizzle(bx, y, bz, ax, ay, az, Direction.Axis.Z),
+                unswizzle(bx, by, bz, ax, ay, az, Direction.Axis.X), unswizzle(bx, by, bz, ax, ay, az, Direction.Axis.Y), unswizzle(bx, by, bz, ax, ay, az, Direction.Axis.Z),
                 sizeX, sizeY, sizeZ, start, dx, dz, minDotProduct, ax, ay, az)) {
             return false;
         } else {
