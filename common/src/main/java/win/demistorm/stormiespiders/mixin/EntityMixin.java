@@ -3,6 +3,7 @@ package win.demistorm.stormiespiders.mixin;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import win.demistorm.stormiespiders.common.CommonEventHandlers;
+import win.demistorm.stormiespiders.common.entity.mob.IClimberEntity;
 import win.demistorm.stormiespiders.common.entity.mob.IEntityMovementHook;
 import win.demistorm.stormiespiders.common.entity.mob.IEntityReadWriteHook;
 import net.minecraft.core.BlockPos;
@@ -119,5 +120,12 @@ public abstract class EntityMixin implements IEntityMovementHook, IEntityReadWri
 //			this.onRegisterData();
 //		}
 //	}
+
+	@Inject(method = "push(DDD)V", at = @At("TAIL"))
+	private void onPush(double xa, double ya, double za, CallbackInfo ci) {
+		if ((Object) this instanceof IClimberEntity climber && Double.isFinite(xa) && Double.isFinite(ya) && Double.isFinite(za) && (ya > 0.05 || xa * xa + za * za > 0.04)) {
+			climber.onKnockback();
+		}
+	}
 
 }

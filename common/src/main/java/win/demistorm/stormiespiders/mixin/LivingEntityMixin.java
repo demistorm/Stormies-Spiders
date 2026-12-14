@@ -76,4 +76,11 @@ public abstract class LivingEntityMixin implements ILivingEntityLookAtHook, ILiv
 	public boolean onJump() {
 		return false;
 	}
+
+	@Inject(method = "knockback(DDD)V", at = @At("TAIL"))
+	private void onKnockback(double power, double xd, double zd, CallbackInfo ci) {
+		if (power > 0.0 && (Object) this instanceof IClimberEntity climber) {
+			climber.onKnockback();
+		}
+	}
 }
