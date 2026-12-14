@@ -1,3 +1,7 @@
+## Version 3.3.3
+- 26.4 support
+- Fixed knockback being very weak against affected spiders
+
 ## Version 3.3.2 (1.21.1)
 #### Additions:
 - 26.3 support (26.3-3.3.1)
