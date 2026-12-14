@@ -66,4 +66,6 @@ public interface IClimberEntity extends IAdvancedPathFindingEntity {
 	public default Vec3 getWaterEscapeTarget() { return null; }
 
 	public default void setWaterEscapeTarget(@Nullable Vec3 target) {}
+
+	public default void onKnockback() {}
 }

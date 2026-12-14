@@ -152,6 +152,8 @@ public abstract class ClimberEntityMixin extends PathfinderMob implements IClimb
 
 	private boolean isJumping = false;
 
+	private int knockbackTicks = 0;
+
 	// Fallback attachment system for vanilla servers
 	private boolean hasReceivedAttachmentData = false;
 	private int vanillaServerDetectionTimer = 0;
@@ -590,6 +592,9 @@ public abstract class ClimberEntityMixin extends PathfinderMob implements IClimb
 
 	@Override
 	public boolean onClimbable() {
+		if (this.knockbackTicks > 0) {
+			return false;
+		}
 		return this.horizontalCollision;
 	}
 
@@ -1084,6 +1089,14 @@ public abstract class ClimberEntityMixin extends PathfinderMob implements IClimb
 	}
 
 	@Override
+	public void onKnockback() {
+		if (RotationOverrideConfig.isClimberDisabled(this.getType())) {
+			return;
+		}
+		this.knockbackTicks = 15;
+	}
+
+	@Override
 	public boolean onTravel(Vec3 relative, boolean pre) {
 		if (RotationOverrideConfig.isClimberDisabled(this.getType())) {
 			return false;
@@ -1097,6 +1110,7 @@ public abstract class ClimberEntityMixin extends PathfinderMob implements IClimb
 
 			if(!this.canClimbInWater && this.isInWater() && this.isAffectedByFluids() && !this.canStandOnFluid(fluidState)) {
 				this.isTravelingInFluid = true;
+				this.knockbackTicks = 0;
 
 				if(!Config.COMMON.canSwim()) {
 					return false;
@@ -1123,6 +1137,7 @@ public abstract class ClimberEntityMixin extends PathfinderMob implements IClimb
 				}
 			} else if(!this.canClimbInLava && this.isInLava() && this.isAffectedByFluids() && !this.canStandOnFluid(fluidState)) {
 				this.isTravelingInFluid = true;
+				this.knockbackTicks = 0;
 
 				if(canTravel) {
 					Vec3 motion = this.getDeltaMovement();
@@ -1134,6 +1149,11 @@ public abstract class ClimberEntityMixin extends PathfinderMob implements IClimb
 					return true;
 				}
 			} else if(canTravel) {
+				if (this.knockbackTicks > 0) {
+					this.attachedSides = Vec3.ZERO;
+					this.prevAttachedSides = Vec3.ZERO;
+					return false;
+				}
 				this.travelOnGround(relative);
 			}
 
@@ -1144,6 +1164,12 @@ public abstract class ClimberEntityMixin extends PathfinderMob implements IClimb
 			this.updateOffsetsAndOrientation();
 			return true;
 		} else {
+			if (this.knockbackTicks > 0) {
+				this.knockbackTicks--;
+				if (this.knockbackTicks < 14 && this.onGround()) {
+					this.knockbackTicks = 0;
+				}
+			}
 			this.updateOffsetsAndOrientation();
 			return false;
 		}
@@ -1451,7 +1477,7 @@ public abstract class ClimberEntityMixin extends PathfinderMob implements IClimb
 
 	@Override
 	public boolean onMove(MoverType type, Vec3 pos, boolean pre) {
-		if (RotationOverrideConfig.isClimberDisabled(this.getType())) {
+		if (RotationOverrideConfig.isClimberDisabled(this.getType()) || this.knockbackTicks > 0) {
 			return false;
 		}
 		if(this.isInWater() && !this.canClimbInWater) {
@@ -1498,7 +1524,7 @@ public abstract class ClimberEntityMixin extends PathfinderMob implements IClimb
 
 	@Override
 	public boolean getAdjustedCanTriggerWalking(boolean canTriggerWalking) {
-		if (RotationOverrideConfig.isClimberDisabled(this.getType())) {
+		if (RotationOverrideConfig.isClimberDisabled(this.getType()) || this.knockbackTicks > 0) {
 			return canTriggerWalking;
 		}
 		if(this.preWalkingPosition != null && this.canClimberTriggerWalking() && !this.isPassenger()) {
