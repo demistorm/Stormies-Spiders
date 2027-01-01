@@ -1,3 +1,6 @@
+## Version 3.3.4
+- Fixed spiders struggling to jump due to the stair fix added in 3.3.0 (thanks Fyoncle for the testing and insights!)
+
 ## Version 3.3.3
 - 26.4 support
 - Fixed knockback being very weak against affected spiders
