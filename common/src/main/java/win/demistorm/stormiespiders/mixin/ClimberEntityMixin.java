@@ -1329,7 +1329,7 @@ public abstract class ClimberEntityMixin extends PathfinderMob implements IClimb
 		boolean detachedY = this.attachedSides.y != this.prevAttachedSides.y && Math.abs(this.attachedSides.y) < 0.001D;
 		boolean detachedZ = this.attachedSides.z != this.prevAttachedSides.z && Math.abs(this.attachedSides.z) < 0.001D;
 
-		if (detachedX || detachedY || detachedZ) {
+        if((detachedX || detachedY || detachedZ) && motion.dot(this.prevAttachedSides) <= 0.0D) {
 			float stepHeight = this.maxUpStep();
 
 			boolean prevOnGround = this.onGround();
